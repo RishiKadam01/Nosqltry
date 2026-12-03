@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NoSQL Practical Lab Manual - Commands</title>
+</head>
+<body>
+
+    <h1>NoSQL Practical Lab Manual</h1>
+    <p><strong>Name:</strong> Misba Amjad Khan | <strong>Class:</strong> MSc (CS)</p>
+
+    <hr>
+
+    <h2>Assignment 01: Setting up and Exploring MongoDB</h2>
+    <button onclick="navigator.clipboard.writeText(this.nextElementSibling.innerText); this.innerText='Copied!'; setTimeout(()=>this.innerText='Copy Commands', 1500)">Copy Commands</button>
+    <pre><code>// Step 1: Install and Start MongoDB
+mongod
+mongosh
+
+// Step 2: Create Database and Collection
+use mydatabase
+db.createCollection("mycollection")
+show dbs
+
+// Step 3: Insert Sample Data (Create)
+db.mycollection.insertOne({ name: "John", age: 30, email: "john@example.com" })
+
+db.mycollection.insertMany([
+  { name: "John", age: 30, email: "john@example.com" },
+  { name: "Bob", age: 40, email: "bob@example.com" }
+])
+
+// Step 4: Retrieve, Update, and Delete Data
+db.mycollection.find()
+db.mycollection.find().pretty()
+db.mycollection.find({ age: { $gt: 25 } })
+db.mycollection.updateOne({ name: "John" }, { $set: { age: 31 } })
+db.mycollection.deleteOne({ name: "Bob" })</code></pre>
+
+    <hr>
+
+    <h2>Assignment 02: Interacting with Redis</h2>
+    <button onclick="navigator.clipboard.writeText(this.nextElementSibling.innerText); this.innerText='Copied!'; setTimeout(()=>this.innerText='Copy Commands', 1500)">Copy Commands</button>
+    <pre><code># Step 1: Install and Connect to Redis
+redis-cli
+ping
+
+# Step 2: Working with Strings
+SET mykey "Hello, Redis!"
+GET mykey
+DEL mykey
+
+# Step 3: Working with Lists
+RPUSH mylist "hello"
+RPUSH mylist "world"
+LRANGE mylist 0 -1
+LPOP mylist
+
+# Step 4: Working with Sets (Unique Values)
+SADD myset "member1" "member2"
+SMEMBERS myset
+SREM myset "member1"</code></pre>
+
+    <hr>
+
+    <h2>Assignment 03 &amp; 05: Working with HBase</h2>
+    <button onclick="navigator.clipboard.writeText(this.nextElementSibling.innerText); this.innerText='Copied!'; setTimeout(()=>this.innerText='Copy Commands', 1500)">Copy Commands</button>
+    <pre><code># Step 1: Start HBase and Open Shell
+start-hbase.sh
+hbase shell
+status
+
+# Step 2: Create, List, and Describe a Table
+create 'students', 'info'
+list
+describe 'students'
+
+# Step 3: Insert and Read Data
+put 'students', '1', 'info:name', 'Rahul'
+put 'students', '1', 'info:age', '20'
+put 'students', '1', 'info:course', 'BSC CS'
+put 'students', '2', 'info:name', 'Priya'
+put 'students', '2', 'info:age', '21'
+put 'students', '2', 'info:course', 'BSC IT'
+
+scan 'students'
+get 'students', '1'
+get 'students', '1', 'info:name'
+
+# Step 4: Update, Delete, Disable, and Drop Table
+put 'students', '1', 'info:age', '21'
+get 'students', '1'
+
+delete 'students', '1', 'info:age'
+deleteall 'students', '1'
+
+disable 'students'
+drop 'students'
+quit</code></pre>
+
+    <hr>
+
+    <h2>Assignment 04: Apache Cassandra Operations</h2>
+    <button onclick="navigator.clipboard.writeText(this.nextElementSibling.innerText); this.innerText='Copied!'; setTimeout(()=>this.innerText='Copy Commands', 1500)">Copy Commands</button>
+    <pre><code>-- Step 1: Start Cassandra and Open CQL Shell
+cqlsh
+
+-- Step 2: Create Keyspace and Define Table
+CREATE KEYSPACE tutorialspoint
+WITH replication = {'class': 'SimpleStrategy', 'replication_factor': 3};
+
+USE tutorialspoint;
+
+CREATE TABLE emp (
+    emp_id int PRIMARY KEY,
+    emp_name text,
+    emp_city text,
+    emp_sal varint,
+    emp_phone varint
+);
+
+-- Step 3: Insert, Read, Update, and Delete (CRUD)
+INSERT INTO emp (emp_id, emp_name, emp_city, emp_phone, emp_sal)
+VALUES (1, 'ram', 'Hyderabad', 9848022338, 50000);
+
+INSERT INTO emp (emp_id, emp_name, emp_city, emp_phone, emp_sal)
+VALUES (2, 'robin', 'Hyderabad', 9848022339, 40000);
+
+INSERT INTO emp (emp_id, emp_name, emp_city, emp_phone, emp_sal)
+VALUES (3, 'rahman', 'Chennai', 9848022330, 45000);
+
+SELECT * FROM emp;
+
+UPDATE emp SET emp_city = 'Delhi', emp_sal = 50000 WHERE emp_id = 2;
+
+DELETE emp_sal FROM emp WHERE emp_id = 3;
+DELETE FROM emp WHERE emp_id = 3;
+
+SELECT * FROM emp;</code></pre>
+
+    <hr>
+
+    <h2>Assignment 06: Redis Data Manipulation and Querying</h2>
+    <button onclick="navigator.clipboard.writeText(this.nextElementSibling.innerText); this.innerText='Copied!'; setTimeout(()=>this.innerText='Copy Commands', 1500)">Copy Commands</button>
+    <pre><code># Step 1: Create Keys and Set Expiration
+PING
+SET name "Insha"
+SET rollno 101
+SADD City "Pune" "Lucknow" "Panvel"
+SET tempkey "redis"
+EXPIRE tempkey 60
+
+# Step 2: Read and Inspect Keys
+GET name
+SMEMBERS City
+GETRANGE name 1 2
+KEYS *
+KEYS n*
+EXISTS name
+TTL tempkey
+TYPE name
+
+# Step 3: Update and Delete Keys
+RENAME name fname
+GET fname
+GETSET mynewkey "first value"
+GETSET mynewkey "second value"
+SET key1 "hello"
+SET key2 "world"
+MGET key1 key2
+SET count 10
+INCR count
+DEL fname</code></pre>
+
+    <hr>
+
+    <h2>Assignment 07: Implementing Indexing in MongoDB</h2>
+    <button onclick="navigator.clipboard.writeText(this.nextElementSibling.innerText); this.innerText='Copied!'; setTimeout(()=>this.innerText='Copy Commands', 1500)">Copy Commands</button>
+    <pre><code>// Step 1: Insert Sample Data and Check Existing Indexes
+use college
+
+db.students.insertMany([
+  { rollNo: 101, name: "Amit", course: "BSC CS", marks: 78 },
+  { rollNo: 102, name: "Rahul", course: "BSC CS", marks: 85 },
+  { rollNo: 103, name: "Priya", course: "BSC IT", marks: 91 },
+  { rollNo: 104, name: "Neha", course: "BSC IT", marks: 74 },
+  { rollNo: 105, name: "Sneha", course: "BSC CS", marks: 88 }
+])
+
+db.students.getIndexes()
+
+// Step 2: Measure Performance Without Index (COLLSCAN)
+db.students.find({ rollNo: 103 }).explain("executionStats")
+
+// Step 3: Create Index and Compare Performance (IXSCAN)
+db.students.createIndex({ rollNo: 1 })
+db.students.getIndexes()
+db.students.find({ rollNo: 103 }).explain("executionStats")
+
+// Optional cleanup
+db.students.dropIndex("rollNo_1")</code></pre>
+
+    <hr>
+
+    <h2>Assignment 08: Data Storage and Caching in Redis (Python)</h2>
+    <button onclick="navigator.clipboard.writeText(this.nextElementSibling.innerText); this.innerText='Copied!'; setTimeout(()=>this.innerText='Copy Commands', 1500)">Copy Commands</button>
+    <pre><code># Step 1: Install Python Client
+pip install redis
+
+# Step 2: Store and Retrieve Cached Data
+import redis
+
+# Connect to Redis server
+r = redis.Redis(host="localhost", port=6379, db=0)
+
+# Store data in cache with a 60-second expiration
+r.set("key", "value")
+r.expire("key", 60)
+
+# Retrieve data from cache
+value = r.get("key")
+if value:
+    print(value.decode("utf-8"))</code></pre>
+
+    <hr>
+
+    <h2>Assignment 09: Using Google App Engine Datastore</h2>
+    <button onclick="navigator.clipboard.writeText(this.nextElementSibling.innerText); this.innerText='Copied!'; setTimeout(()=>this.innerText='Copy Commands', 1500)">Copy Commands</button>
+    <pre><code># Step 2: Local Environment Setup
+python3 -m venv env
+source env/bin/activate
+# On Windows: env\Scriptsctivate
+pip install google-cloud-datastore
+
+# Step 3: Python Script (datastore_example.py)
+from google.cloud import datastore
+
+client = datastore.Client()
+
+# Store an entity
+entity_key = client.key("Task")
+task = datastore.Entity(key=entity_key)
+task.update({
+    "description": "Sample task",
+    "completed": False,
+})
+client.put(task)
+
+# Retrieve entities
+query = client.query(kind="Task")
+query.add_filter("completed", "=", False)
+for item in query.fetch():
+    print(f"Task Description: {item['description']}, Completed: {item['completed']}")
+
+# Run script
+python datastore_example.py</code></pre>
+
+    <hr>
+
+    <h2>Assignment 10: Amazon SimpleDB Data Management</h2>
+    <button onclick="navigator.clipboard.writeText(this.nextElementSibling.innerText); this.innerText='Copied!'; setTimeout(()=>this.innerText='Copy Commands', 1500)">Copy Commands</button>
+    <pre><code># Step 2: Store and Retrieve Using AWS CLI
+aws configure
+
+aws sdb put-attributes   --domain-name MySimpleDBDomain   --item-name Item1   --attributes Name=Value1 Age=Value2
+
+aws sdb select   --select-expression "select * from MySimpleDBDomain where Name = 'Value1'"
+
+# Step 3: Store and Retrieve Using Python (boto3)
+import boto3
+
+sdb = boto3.client("sdb")
+
+# Store Data
+sdb.put_attributes(
+    DomainName="MySimpleDBDomain",
+    ItemName="Item1",
+    Attributes=[
+        {"Name": "Name", "Value": "Value1"},
+        {"Name": "Age", "Value": "Value2"},
+    ],
+)
+
+# Retrieve Data
+response = sdb.select(
+    SelectExpression="select * from MySimpleDBDomain where Name = 'Value1'",
+    ConsistentRead=True,
+)
+print(response)</code></pre>
+
+</body>
+</html>
